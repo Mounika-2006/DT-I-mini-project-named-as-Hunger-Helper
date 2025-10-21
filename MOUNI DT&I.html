@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunger Helper | Fighting Food Insecurity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #292f36;
+            --light: #f7fff7;
+            --accent: #ff9f1c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        h1 {
+            font-size: 3rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #3dbeb6;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1505576399279-565b52d4ac71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: white;
+        }
+        
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            background-color: #f0f8ff;
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -30px;
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        /* Impact Section */
+        .impact {
+            background-color: white;
+        }
+        
+        .impact-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+        
+        .impact-stat {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .testimonial {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px auto;
+            max-width: 800px;
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--secondary);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            text-align: right;
+        }
+        
+        /* Get Involved Section */
+        .get-involved {
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        .involvement-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .option-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .option-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: left 0.5s ease;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .step {
+                margin-bottom: 30px;
+            }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        /* Enhanced Donation Options */
+        .donation-types {
+            margin-bottom: 30px;
+        }
+        
+        .donation-type-tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .donation-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .donation-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .donation-panel {
+            display: none;
+        }
+        
+        .donation-panel.active {
+            display: block;
+        }
+        
+        .food-type-options {
+            margin: 20px 0;
+        }
+        
+        .food-type {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .food-type input {
+            margin-right: 10px;
+        }
+        
+        .combined-donation-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .combined-donation-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .food-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .food-quantity input {
+            width: 80px;
+            margin: 0 10px;
+            text-align: center;
+        }
+        
+        .rupee-symbol {
+            position: relative;
+        }
+        
+        .rupee-symbol::before {
+            content: "₹";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark);
+        }
+        
+        .rupee-input {
+            padding-left: 25px !important;
+        }
+        
+        /* Enhanced Form Styles */
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h3 {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group .required {
+            color: var(--primary);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .donation-amounts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .donation-amount {
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .donation-amount input[type="radio"] {
+            display: none;
+        }
+        
+        .donation-amount label {
+            display: block;
+            padding: 12px;
+            background-color: var(--light);
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .donation-amount input[type="radio"]:checked + label {
+            border-color: var(--primary);
+            background-color: rgba(255, 107, 107, 0.1);
+        }
+        
+        .donation-amount.custom-amount {
+            flex: 2;
+        }
+        
+        .donation-amount.custom-amount input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .donation-amount.custom-amount input:focus {
+            border-color: var(--primary);
+        }
+        
+        .payment-methods {
+            margin: 20px 0;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .payment-method input {
+            margin-right: 10px;
+        }
+        
+        .volunteer-options {
+            margin: 20px 0;
+        }
+        
+        .volunteer-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .volunteer-option input {
+            margin-right: 10px;
+        }
+        
+        .partner-types {
+            margin: 20px 0;
+        }
+        
+        .partner-type {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .partner-type input {
+            margin-right: 10px;
+        }
+        
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .confirmation-message {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .confirmation-message i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .confirmation-message h3 {
+            color: var(--primary);
+        }
+
+        /* New styles for enhanced donation system */
+        .donation-needs {
+            margin: 20px 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .need-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .need-info h4 {
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+        
+        .need-info p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+        
+        .need-action .btn {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Enhanced volunteer opportunities */
+        .volunteer-opportunities {
+            margin: 20px 0;
+        }
+        
+        .opportunity-card {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .opportunity-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .opportunity-title {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .opportunity-date {
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .opportunity-details {
+            margin-bottom: 15px;
+        }
+        
+        .opportunity-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Partnership enhancements */
+        .partnership-benefits {
+            margin: 20px 0;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-icon {
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .need-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .need-action {
+                margin-top: 10px;
+                width: 100%;
+            }
+            
+            .need-action .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-hands-helping"></i> Hunger Helper
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#about">The Crisis</a></li>
+                    <li><a href="#solution">Our Solution</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#impact">Impact</a></li>
+                    <li><a href="#involved">Get Involved</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Connecting Surplus Food With Those In Need</h1>
+                <p>Hunger Helper bridges the gap between food waste and food insecurity, creating a sustainable solution to hunger in our communities.</p>
+                <a href="#involved" class="btn">Get Involved</a>
+                <a href="#" class="btn btn-secondary" id="watchVideoBtn">Watch Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="about">
+        <div class="container">
+            <h2>The Hunger Crisis</h2>
+            <p class="text-center" style="color: #ccc; max-width: 800px; margin: 0 auto 40px;">
+                735 million people worldwide face chronic hunger in 2023. That's 1 in 9 people globally who are undernourished. In India alone, over 200 million people experience food insecurity.
+            </p>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">735M</div>
+                    <div class="stat-label">People Facing Hunger</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1 in 9</div>
+                    <div class="stat-label">Undernourished Globally</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">200M+</div>
+                    <div class="stat-label">Food Insecure in India</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Food Wasted in India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="solution">
+        <div class="container">
+            <h2>Hunger Helper: A Technological Solution</h2>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; margin-top: 50px;">
+                <div style="flex: 1; min-width: 300px; padding: 20px;">
+                    <img src="c:\Users\mounika chepuri\OneDrive\画像\huggggg.jpg" alt="Hunger Helper " style="width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                </div>
+                <div style="flex: 1; min-width: 300px; padding: 20px;">
+                    <h3>Connecting Surplus Food With Those In Need</h3>
+                    <p>Hunger Helper is a web platform that connects businesses with surplus food to organizations and individuals facing food insecurity.</p>
+                    <p>Our mission is to create a sustainable food ecosystem that reduces waste and ensures no one in our communities goes hungry.</p>
+                    <a href="#" class="btn" id="demoBtn">See Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Food Donation Platform</h3>
+                    <p>Businesses can easily list surplus food items with real-time inventory management and tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Recipient Network</h3>
+                    <p>Connects food banks, shelters, and individuals in need with location-based search for available resources.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Logistics & Transportation</h3>
+                    <p>Volunteer driver network with route optimization for efficient food pickup and delivery.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Data Analytics</h3>
+                    <p>Track donations, recipient demographics, and impact metrics to identify areas of greatest need.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How Hunger Helper Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>List Surplus Food</h3>
+                    <p>Food businesses register and list their surplus food items through our easy-to-use platform.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Match With Need</h3>
+                    <p>Our system notifies nearby recipient organizations based on food type and quantity.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Coordinate Pickup</h3>
+                    <p>Volunteer drivers are alerted to arrange efficient pickup and delivery.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Deliver & Nourish</h3>
+                    <p>Recipients receive the food and provide feedback to improve the system.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <p><strong>Real-world example:</strong> A local bakery donates end-of-day bread to a homeless shelter, reducing waste and feeding 50 people.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+        <div class="container">
+            <h2>Our Impact</h2>
+            <div class="impact-stats">
+                <div class="impact-stat">
+                    <div class="impact-number">50,000+</div>
+                    <p>Meals Delivered</p>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-number">300+</div>
+                    <p>Participating Businesses</p>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-number">150+</div>
+                    <p>Active Volunteers</p>
+                </div>
+                <div class="impact-stat">
+                    <div class="impact-number">20%</div>
+                    <p>Reduction in Food Waste</p>
+                </div>
+            </div>
+            
+            <div class="testimonial">
+                <div class="testimonial-content">
+                    Hunger Helper has revolutionized our food sourcing process. We're now able to provide fresh, nutritious meals to twice as many people in need, while also building meaningful connections with local businesses in our community.
+                </div>
+                <div class="testimonial-author">
+                    — Maria Gonzalez, Food Bank Director
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <h3>Sustainability and Growth</h3>
+                <p>We're building partnerships with local businesses and community organizations to create a self-sustaining ecosystem. Our expansion plans include new features like nutritional information and dietary filters, and replicating our model in new cities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section class="get-involved" id="involved">
+        <div class="container">
+            <h2>Get Involved</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto 40px; color: #ccc;">
+                Everyone has a role to play in ending hunger. Join us in creating a more just and equitable food system.
+            </p>
+            
+            <div class="involvement-options">
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-donate"></i>
+                    </div>
+                    <h3>Donate</h3>
+                    <p>Support Hunger Helper with financial contributions or food donations.</p>
+                    <a href="#" class="btn" id="donateBtn">Donate Now</a>
+                </div>
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Volunteer</h3>
+                    <p>Become a driver, food sorter, or outreach coordinator in your community.</p>
+                    <a href="#" class="btn btn-secondary" id="volunteerBtn">Volunteer</a>
+                </div>
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Partner</h3>
+                    <p>Encourage local businesses and organizations to join our platform.</p>
+                    <a href="#" class="btn" id="partnerBtn">Partner With Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Hunger Helper</h3>
+                    <p>Creating a sustainable food ecosystem that ensures no one goes hungry.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">The Hunger Crisis</a></li>
+                        <li><a href="#solution">Our Solution</a></li>
+                        <li><a href="#features">How It Works</a></li>
+                        <li><a href="#impact">Our Impact</a></li>
+                        <li><a href="#involved">Get Involved</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Hunger help Visakhapatnam,Andhra Pradesh,India</li>
+                        <li><i class="fas fa-phone"></i> +91 9989786751</li>
+                        <li><i class="fas fa-envelope"></i>hungerhelp@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Stay updated with our latest news and initiatives.</p>
+                    <form id="newsletterForm" style="margin-top: 15px;">
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Hunger Helper. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Our Story</h3>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; margin: 20px 0;">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/7e3X0lzP0uY?si=5hCQZ1TQr1eJjYlG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volunteer Modal - Enhanced with host-provided opportunities -->
+    <div class="modal" id="volunteerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="form-header">
+                <h3>Volunteer Opportunities</h3>
+                <p>Join our network of dedicated volunteers or post opportunities for your organization</p>
+            </div>
+            
+            <div class="volunteer-opportunities">
+                <h4>Current Volunteer Needs</h4>
+                
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">Food Distribution - Weekend</div>
+                        <div class="opportunity-date">Posted: 2 days ago</div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p><strong>Location:</strong> Community Center, Juhu</p>
+                        <p><strong>Date:</strong> Saturday, 10:00 AM - 2:00 PM</p>
+                        <p><strong>Description:</strong> Help distribute food packages to 200 families. Light lifting required.</p>
+                        <p><strong>Hosted by:</strong> Mumbai Food Bank</p>
+                    </div>
+                    <div class="opportunity-actions">
+                        <div>
+                            <span class="badge" style="background-color: var(--secondary); color: white; padding: 3px 8px; border-radius: 20px; font-size: 0.8rem;">5 spots left</span>
+                        </div>
+                        <button class="btn" onclick="signUpForOpportunity('food-distribution-weekend')">Sign Up</button>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">Delivery Driver Needed</div>
+                        <div class="opportunity-date">Posted: 1 day ago</div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p><strong>Location:</strong> Flexible - South Mumbai area</p>
+                        <p><strong>Date:</strong> Flexible schedule</p>
+                        <p><strong>Description:</strong> Pick up food donations from restaurants and deliver to shelters. Must have own vehicle.</p>
+                        <p><strong>Hosted by:</strong> Hunger Helper Network</p>
+                    </div>
+                    <div class="opportunity-actions">
+                        <div>
+                            <span class="badge" style="background-color: var(--secondary); color: white; padding: 3px 8px; border-radius: 20px; font-size: 0.8rem;">2 spots left</span>
+                        </div>
+                        <button class="btn" onclick="signUpForOpportunity('delivery-driver')">Sign Up</button>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">Community Kitchen Helper</div>
+                        <div class="opportunity-date">Posted: Today</div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p><strong>Location:</strong> St. Anthony's Kitchen, Colaba</p>
+                        <p><strong>Date:</strong> Weekdays, 8:00 AM - 12:00 PM</p>
+                        <p><strong>Description:</strong> Assist with food preparation and serving meals to homeless individuals.</p>
+                        <p><strong>Hosted by:</strong> St. Anthony's Social Services</p>
+                    </div>
+                    <div class="opportunity-actions">
+                        <div>
+                            <span class="badge" style="background-color: var(--secondary); color: white; padding: 3px 8px; border-radius: 20px; font-size: 0.8rem;">3 spots left</span>
+                        </div>
+                        <button class="btn" onclick="signUpForOpportunity('kitchen-helper')">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h4>Are you an organization needing volunteers?</h4>
+                <p>Post your volunteer opportunities to connect with people who want to help.</p>
+                <button class="btn btn-secondary" onclick="showHostForm()">Post Volunteer Opportunity</button>
+            </div>
+            
+            <!-- Original volunteer form (hidden by default) -->
+            <form id="volunteerForm" style="display: none; margin-top: 30px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="volunteerFirstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="volunteerFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteerLastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="volunteerLastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="volunteerEmail">Email Address <span class="required">*</span></label>
+                    <input type="email" id="volunteerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="volunteerPhone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="volunteerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="volunteerAddress">Street Address</label>
+                    <input type="text" id="volunteerAddress">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="volunteerCity">City <span class="required">*</span></label>
+                        <input type="text" id="volunteerCity" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteerZip">ZIP Code <span class="required">*</span></label>
+                        <input type="text" id="volunteerZip" required>
+                    </div>
+                </div>
+                
+                <div class="volunteer-options">
+                    <label>Volunteer Opportunities <span class="required">*</span></label>
+                    <div class="volunteer-option">
+                        <input type="checkbox" id="volunteer-driver" name="volunteerRole" value="driver">
+                        <label for="volunteer-driver">Food Delivery Driver (Requires vehicle)</label>
+                    </div>
+                    <div class="volunteer-option">
+                        <input type="checkbox" id="volunteer-sorter" name="volunteerRole" value="sorter">
+                        <label for="volunteer-sorter">Food Sorter/Packager</label>
+                    </div>
+                    <div class="volunteer-option">
+                        <input type="checkbox" id="volunteer-outreach" name="volunteerRole" value="outreach">
+                        <label for="volunteer-outreach">Community Outreach</label>
+                    </div>
+                    <div class="volunteer-option">
+                        <input type="checkbox" id="volunteer-other" name="volunteerRole" value="other">
+                        <label for="volunteer-other">Other (please specify below)</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="volunteerAvailability">Availability <span class="required">*</span></label>
+                    <select id="volunteerAvailability" required>
+                        <option value="">Select your typical availability</option>
+                        <option value="weekday-mornings">Weekday mornings</option>
+                        <option value="weekday-afternoons">Weekday afternoons</option>
+                        <option value="weekday-evenings">Weekday evenings</option>
+                        <option value="weekends">Weekends</option>
+                        <option value="flexible">Flexible schedule</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="volunteerExperience">Relevant Experience or Skills</label>
+                    <textarea id="volunteerExperience" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="volunteerWhy">Why do you want to volunteer with Hunger Helper?</label>
+                    <textarea id="volunteerWhy" rows="3"></textarea>
+                </div>
+                
+                <div class="form-submit">
+                    <button type="submit" class="btn">Submit Application</button>
+                </div>
+            </form>
+            
+            <!-- Host volunteer opportunity form -->
+            <form id="hostOpportunityForm" style="display: none; margin-top: 30px;">
+                <div class="form-group">
+                    <label for="opportunityTitle">Opportunity Title <span class="required">*</span></label>
+                    <input type="text" id="opportunityTitle" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="opportunityDate">Date <span class="required">*</span></label>
+                        <input type="date" id="opportunityDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="opportunityTime">Time <span class="required">*</span></label>
+                        <input type="time" id="opportunityTime" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="opportunityLocation">Location <span class="required">*</span></label>
+                    <input type="text" id="opportunityLocation" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="opportunityDescription">Description <span class="required">*</span></label>
+                    <textarea id="opportunityDescription" rows="4" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="opportunityRequirements">Requirements/Skills Needed</label>
+                    <textarea id="opportunityRequirements" rows="2"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="opportunitySpots">Number of Volunteer Spots Available</label>
+                    <input type="number" id="opportunitySpots" min="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="hostOrgName">Your Organization <span class="required">*</span></label>
+                    <input type="text" id="hostOrgName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hostContact">Contact Person <span class="required">*</span></label>
+                    <input type="text" id="hostContact" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hostEmail">Contact Email <span class="required">*</span></label>
+                    <input type="email" id="hostEmail" required>
+                </div>
+                
+                <div class="form-submit">
+                    <button type="button" class="btn" onclick="submitOpportunity()">Post Opportunity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Donate Modal - Enhanced with direct donation to needy people -->
+    <div class="modal" id="donateModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="form-header">
+                <h3>Make a Donation</h3>
+                <p>Choose how you'd like to support Hunger Helper</p>
+            </div>
+            
+            <div class="donation-types">
+                <div class="donation-type-tabs">
+                    <div class="donation-tab active" data-tab="money">Money Donation</div>
+                    <div class="donation-tab" data-tab="food">Food Donation</div>
+                    <div class="donation-tab" data-tab="needs">Current Needs</div>
+                </div>
+                
+                <!-- Money Donation Panel -->
+                <div class="donation-panel active" id="money-panel">
+                    <form id="moneyDonationForm">
+                        <div class="form-group">
+                            <label for="moneyDonationType">Donation Type <span class="required">*</span></label>
+                            <select id="moneyDonationType" required>
+                                <option value="">Select donation type</option>
+                                <option value="one-time">One-time donation</option>
+                                <option value="monthly">Monthly donation</option>
+                                <option value="quarterly">Quarterly donation</option>
+                                <option value="yearly">Yearly donation</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Donation Amount (₹) <span class="required">*</span></label>
+                            <div class="donation-amounts">
+                                <div class="donation-amount">
+                                    <input type="radio" id="amount-500" name="moneyDonationAmount" value="500">
+                                    <label for="amount-500">₹500</label>
+                                </div>
+                                <div class="donation-amount">
+                                    <input type="radio" id="amount-1000" name="moneyDonationAmount" value="1000">
+                                    <label for="amount-1000">₹1000</label>
+                                </div>
+                                <div class="donation-amount">
+                                    <input type="radio" id="amount-2000" name="moneyDonationAmount" value="2000">
+                                    <label for="amount-2000">₹2000</label>
+                                </div>
+                                <div class="donation-amount custom-amount rupee-symbol">
+                                    <input type="number" id="customMoneyAmount" name="moneyDonationAmount" placeholder="Other amount" class="rupee-input">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="moneyDonationPurpose">Purpose of Donation</label>
+                            <select id="moneyDonationPurpose">
+                                <option value="">Where is it needed most?</option>
+                                <option value="general">General Operations</option>
+                                <option value="technology">Technology Development</option>
+                                <option value="logistics">Transportation & Logistics</option>
+                                <option value="outreach">Community Outreach</option>
+                            </select>
+                        </div>
+                        
+                        <div class="payment-methods">
+                            <label>Payment Method <span class="required">*</span></label>
+                            <div class="payment-method">
+                                <input type="radio" id="credit-card" name="paymentMethod" value="credit-card" required>
+                                <label for="credit-card">Credit/Debit Card</label>
+                            </div>
+                            <div class="payment-method">
+                                <input type="radio" id="paypal" name="paymentMethod" value="paypal">
+                                <label for="paypal">PayPal</label>
+                            </div>
+                            <div class="payment-method">
+                                <input type="radio" id="upi" name="paymentMethod" value="upi">
+                                <label for="upi">UPI</label>
+                            </div>
+                            <div class="payment-method">
+                                <input type="radio" id="bank-transfer" name="paymentMethod" value="bank-transfer">
+                                <label for="bank-transfer">Bank Transfer</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorFirstName">First Name <span class="required">*</span></label>
+                                <input type="text" id="donorFirstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="donorLastName">Last Name <span class="required">*</span></label>
+                                <input type="text" id="donorLastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="donorEmail">Email Address <span class="required">*</span></label>
+                            <input type="email" id="donorEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="donorPhone">Phone Number</label>
+                            <input type="tel" id="donorPhone">
+                        </div>
+                        
+                        <div class="form-submit">
+                            <button type="submit" class="btn">Donate Money</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Food Donation Panel -->
+                <div class="donation-panel" id="food-panel">
+                    <form id="foodDonationForm">
+                        <div class="form-group">
+                            <label for="donorType">You are donating as <span class="required">*</span></label>
+                            <select id="donorType" required>
+                                <option value="">Select donor type</option>
+                                <option value="individual">Individual</option>
+                                <option value="restaurant">Restaurant/Caterer</option>
+                                <option value="grocery">Grocery Store</option>
+                                <option value="farm">Farm/Producer</option>
+                                <option value="other-business">Other Business</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Type of Food <span class="required">*</span></label>
+                            <div class="food-type-options">
+                                <div class="food-type">
+                                    <input type="checkbox" id="food-perishable" name="foodType" value="perishable">
+                                    <label for="food-perishable">Perishable (fresh fruits, vegetables, dairy, etc.)</label>
+                                </div>
+                                <div class="food-type">
+                                    <input type="checkbox" id="food-nonperishable" name="foodType" value="nonperishable">
+                                    <label for="food-nonperishable">Non-perishable (packaged foods, grains, etc.)</label>
+                                </div>
+                                <div class="food-type">
+                                    <input type="checkbox" id="food-prepared" name="foodType" value="prepared">
+                                    <label for="food-prepared">Prepared meals (cooked food)</label>
+                                </div>
+                                <div class="food-type">
+                                    <input type="checkbox" id="food-other" name="foodType" value="other">
+                                    <label for="food-other">Other (please specify below)</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="foodDescription">Food Description <span class="required">*</span></label>
+                            <textarea id="foodDescription" rows="3" required placeholder="Please describe the food items you're donating, including quantities and any special handling requirements"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="foodQuantity">Approximate Quantity <span class="required">*</span></label>
+                            <div class="food-quantity">
+                                <input type="number" id="foodQuantity" required>
+                                <select id="foodQuantityUnit" required>
+                                    <option value="kg">kilograms</option>
+                                    <option value="liters">liters</option>
+                                    <option value="packets">packets</option>
+                                    <option value="meals">meals</option>
+                                    <option value="other">other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="foodPickupDate">Preferred Pickup Date/Time <span class="required">*</span></label>
+                            <input type="datetime-local" id="foodPickupDate" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="foodDonorName">Your Name <span class="required">*</span></label>
+                                <input type="text" id="foodDonorName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="foodDonorPhone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="foodDonorPhone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="foodDonorAddress">Pickup Address <span class="required">*</span></label>
+                            <textarea id="foodDonorAddress" rows="2" required></textarea>
+                        </div>
+                        
+                        <div class="form-submit">
+                            <button type="submit" class="btn">Donate Food</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Current Needs Panel - New Section -->
+                <div class="donation-panel" id="needs-panel">
+                    <h4>Current Community Needs</h4>
+                    <p>These are real-time requests from individuals and families in need. Your donation will go directly to help them.</p>
+                    
+                    <div class="donation-needs">
+                        <div class="need-item">
+                            <div class="need-info">
+                                <h4>Family of 4 in Andheri East</h4>
+                                <p>Requesting: Rice (5kg), Dal (2kg), Cooking Oil (1L)</p>
+                                <p>Urgency: High (Need by tomorrow)</p>
+                            </div>
+                            <div class="need-action">
+                                <button class="btn" onclick="fulfillNeed('family-andheri')">Fulfill This Need</button>
+                            </div>
+                        </div>
+                        
+                        <div class="need-item">
+                            <div class="need-info">
+                                <h4>Elderly Couple in Bandra West</h4>
+                                <p>Requesting: Ready-to-eat meals (10), Milk powder (500g)</p>
+                                <p>Urgency: Medium (Need within 3 days)</p>
+                            </div>
+                            <div class="need-action">
+                                <button class="btn" onclick="fulfillNeed('elderly-bandra')">Fulfill This Need</button>
+                            </div>
+                        </div>
+                        
+                        <div class="need-item">
+                            <div class="need-info">
+                                <h4>Homeless Shelter in Dharavi</h4>
+                                <p>Requesting: Any non-perishable food items</p>
+                                <p>Urgency: Ongoing (Always accepting donations)</p>
+                            </div>
+                            <div class="need-action">
+                                <button class="btn" onclick="fulfillNeed('shelter-dharavi')">Fulfill This Need</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p>Don't see a need that matches what you can provide?</p>
+                        <button class="btn btn-secondary" onclick="switchToFoodDonation()">List Your Available Food Items</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Partner Modal - Enhanced with host-provided partnerships -->
+    <div class="modal" id="partnerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="form-header">
+                <h3>Partnership Opportunities</h3>
+                <p>Join our network of partners or offer partnership opportunities</p>
+            </div>
+            
+            <div class="partnership-benefits">
+                <h4>Why Partner With Us?</h4>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                        <h4>Make a Real Impact</h4>
+                        <p>Your partnership directly helps reduce hunger in our community.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <h4>Visibility & Recognition</h4>
+                        <p>We highlight our partners through our marketing channels.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h4>Community Engagement</h4>
+                        <p>Connect with like-minded organizations and volunteers.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h4>Current Partnership Opportunities</h4>
+                
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">Corporate Food Donor Program</div>
+                        <div class="opportunity-date">Posted by: Hunger Helper</div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p><strong>Type:</strong> Food Donation Partnership</p>
+                        <p><strong>Description:</strong> We're seeking restaurants and food businesses to commit to regular food donations. We'll handle pickup and distribution.</p>
+                        <p><strong>Benefits:</strong> Tax deductions, reduced waste disposal costs, positive community impact.</p>
+                    </div>
+                    <div class="opportunity-actions">
+                        <button class="btn" onclick="applyForPartnership('corporate-food-donor')">Apply for Partnership</button>
+                    </div>
+                </div>
+                
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">Community Sponsorship</div>
+                        <div class="opportunity-date">Posted by: Mumbai Food Alliance</div>
+                    </div>
+                    <div class="opportunity-details">
+                        <p><strong>Type:</strong> Financial/Resource Partnership</p>
+                        <p><strong>Description:</strong> Sponsor a monthly food distribution event in your neighborhood.</p>
+                        <p><strong>Benefits:</strong> Brand visibility, employee engagement opportunities, CSR fulfillment.</p>
+                    </div>
+                    <div class="opportunity-actions">
+                        <button class="btn" onclick="applyForPartnership('community-sponsor')">Apply for Partnership</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h4>Are you an organization looking for partners?</h4>
+                <p>Post your partnership opportunities to connect with potential collaborators.</p>
+                <button class="btn btn-secondary" onclick="showPartnershipHostForm()">Post Partnership Opportunity</button>
+            </div>
+            
+            <!-- Original partner form (hidden by default) -->
+            <form id="partnerForm" style="display: none; margin-top: 30px;">
+                <div class="form-group">
+                    <label for="partnerOrgName">Organization Name <span class="required">*</span></label>
+                    <input type="text" id="partnerOrgName" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="partnerContactName">Contact Person <span class="required">*</span></label>
+                        <input type="text" id="partnerContactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="partnerContactTitle">Title</label>
+                        <input type="text" id="partnerContactTitle">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerEmail">Email Address <span class="required">*</span></label>
+                    <input type="email" id="partnerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerPhone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="partnerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerWebsite">Website</label>
+                    <input type="url" id="partnerWebsite" placeholder="https://">
+                </div>
+                
+                <div class="partner-types">
+                    <label>Partnership Type <span class="required">*</span></label>
+                    <div class="partner-type">
+                        <input type="radio" id="partner-food-donor" name="partnerType" value="food-donor" required>
+                        <label for="partner-food-donor">Food Donor (Restaurant, Grocery, etc.)</label>
+                    </div>
+                    <div class="partner-type">
+                        <input type="radio" id="partner-recipient" name="partnerType" value="recipient">
+                        <label for="partner-recipient">Recipient Organization</label>
+                    </div>
+                    <div class="partner-type">
+                        <input type="radio" id="partner-sponsor" name="partnerType" value="sponsor">
+                        <label for="partner-sponsor">Corporate Sponsor</label>
+                    </div>
+                    <div class="partner-type">
+                        <input type="radio" id="partner-community" name="partnerType" value="community">
+                        <label for="partner-community">Community Partner</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerOrgType">Organization Type</label>
+                    <select id="partnerOrgType">
+                        <option value="">Select your organization type</option>
+                        <option value="restaurant">Restaurant/Food Service</option>
+                        <option value="grocery">Grocery Store</option>
+                        <option value="nonprofit">Nonprofit Organization</option>
+                        <option value="business">For-Profit Business</option>
+                        <option value="government">Government Agency</option>
+                        <option value="faith">Faith-Based Organization</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerOrgSize">Organization Size</label>
+                    <select id="partnerOrgSize">
+                        <option value="">Select your organization size</option>
+                        <option value="small">Small (1-10 employees)</option>
+                        <option value="medium">Medium (11-50 employees)</option>
+                        <option value="large">Large (51+ employees)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerInterest">What interests you about partnering with Hunger Helper? <span class="required">*</span></label>
+                    <textarea id="partnerInterest" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerExpectations">What would you hope to achieve through this partnership?</label>
+                    <textarea id="partnerExpectations" rows="3"></textarea>
+                </div>
+                
+                <div class="form-submit">
+                    <button type="submit" class="btn">Submit Partnership Request</button>
+                </div>
+            </form>
+            
+            <!-- Host partnership opportunity form -->
+            <form id="hostPartnershipForm" style="display: none; margin-top: 30px;">
+                <div class="form-group">
+                    <label for="partnershipTitle">Opportunity Title <span class="required">*</span></label>
+                    <input type="text" id="partnershipTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnershipType">Partnership Type <span class="required">*</span></label>
+                    <select id="partnershipType" required>
+                        <option value="">Select type</option>
+                        <option value="food-donation">Food Donation</option>
+                        <option value="financial">Financial Support</option>
+                        <option value="resource">Resource/In-Kind</option>
+                        <option value="volunteer">Volunteer Coordination</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnershipDescription">Description <span class="required">*</span></label>
+                    <textarea id="partnershipDescription" rows="4" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnershipBenefits">Benefits for Partners</label>
+                    <textarea id="partnershipBenefits" rows="2"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnershipCommitment">Expected Commitment</label>
+                    <input type="text" id="partnershipCommitment" placeholder="e.g., Weekly food donations, Monthly financial contribution">
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnershipOrgName">Your Organization <span class="required">*</span></label>
+                    <input type="text" id="partnershipOrgName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnershipContact">Contact Person <span class="required">*</span></label>
+                    <input type="text" id="partnershipContact" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnershipEmail">Contact Email <span class="required">*</span></label>
+                    <input type="email" id="partnershipEmail" required>
+                </div>
+                
+                <div class="form-submit">
+                    <button type="button" class="btn" onclick="submitPartnership()">Post Opportunity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="confirmation-message">
+                <i class="fas fa-check-circle"></i>
+                <h3>Thank You!</h3>
+                <p id="confirmationText">Your submission has been received. We'll be in touch soon!</p>
+                <a href="#" class="btn" id="confirmationClose">Close</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Demo Modal -->
+    <div class="modal" id="demoModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Hunger Helper Demo</h3>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="https://images.unsplash.com/photo-1556910638-90b6a9a4c76a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="App Demo" style="max-width: 100%; border-radius: 5px;">
+                <p style="margin-top: 15px;">Experience how Hunger Helper connects food donors with those in need through our intuitive platform.</p>
+                <div style="display: flex; justify-content: center; margin-top: 20px;">
+                    <a href="#" class="btn" style="margin: 0 10px;"><i class="fab fa-apple"></i> App Store</a>
+                    <a href="#" class="btn btn-secondary" style="margin: 0 10px;"><i class="fab fa-google-play"></i> Play Store</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Modal functionality
+        const modals = {
+            videoModal: document.getElementById('videoModal'),
+            volunteerModal: document.getElementById('volunteerModal'),
+            donateModal: document.getElementById('donateModal'),
+            partnerModal: document.getElementById('partnerModal'),
+            demoModal: document.getElementById('demoModal'),
+            confirmationModal: document.getElementById('confirmationModal')
+        };
+        
+        const buttons = {
+            watchVideoBtn: document.getElementById('watchVideoBtn'),
+            volunteerBtn: document.getElementById('volunteerBtn'),
+            donateBtn: document.getElementById('donateBtn'),
+            partnerBtn: document.getElementById('partnerBtn'),
+            demoBtn: document.getElementById('demoBtn'),
+            confirmationClose: document.getElementById('confirmationClose')
+        };
+        
+        // Open modal when button is clicked
+        buttons.watchVideoBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modals.videoModal.style.display = 'flex';
+        });
+        
+        buttons.volunteerBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modals.volunteerModal.style.display = 'flex';
+        });
+        
+        buttons.donateBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modals.donateModal.style.display = 'flex';
+        });
+        
+        buttons.partnerBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modals.partnerModal.style.display = 'flex';
+        });
+        
+        buttons.demoBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modals.demoModal.style.display = 'flex';
+        });
+        
+        // Close modal when X is clicked
+        document.querySelectorAll('.close-modal').forEach(closeBtn => {
+            closeBtn.addEventListener('click', () => {
+                Object.values(modals).forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            });
+        });
+        
+        // Close modal when clicking outside content
+        Object.values(modals).forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+        
+        // Close confirmation modal
+        buttons.confirmationClose.addEventListener('click', (e) => {
+            e.preventDefault();
+            modals.confirmationModal.style.display = 'none';
+        });
+        
+        // Form submissions
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('confirmationText').textContent = "Thank you for subscribing to our newsletter!";
+            modals.confirmationModal.style.display = 'flex';
+            e.target.reset();
+        });
+        
+        // Enhanced Donation Tab Functionality
+        document.querySelectorAll('.donation-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and panels
+                document.querySelectorAll('.donation-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.donation-panel').forEach(p => p.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding panel
+                tab.classList.add('active');
+                const panelId = tab.getAttribute('data-tab') + '-panel';
+                document.getElementById(panelId).classList.add('active');
+            });
+        });
+        
+        // Money Donation Form Submission
+        document.getElementById('moneyDonationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = document.querySelector('input[name="moneyDonationAmount"]:checked')?.value || 
+                          document.getElementById('customMoneyAmount').value;
+            const donorName = `${document.getElementById('donorFirstName').value} ${document.getElementById('donorLastName').value}`;
+            
+            document.getElementById('confirmationText').textContent = 
+                `Thank you, ${donorName}, for your donation of ₹${amount}! Your financial support helps us fight hunger.`;
+            modals.donateModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+            e.target.reset();
+        });
+        
+        // Food Donation Form Submission
+        document.getElementById('foodDonationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const foodType = Array.from(document.querySelectorAll('input[name="foodType"]:checked')).map(el => el.value);
+            const quantity = document.getElementById('foodQuantity').value + ' ' + 
+                            document.getElementById('foodQuantityUnit').value;
+            const donorName = document.getElementById('foodDonorName').value;
+            
+            document.getElementById('confirmationText').textContent = 
+                `Thank you, ${donorName}, for your food donation! We've received your offer of ${quantity} of ${foodType.join(', ')}. ` +
+                `Our team will contact you shortly to arrange pickup.`;
+            modals.donateModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+            e.target.reset();
+        });
+        
+        // Volunteer Form Submission
+        document.getElementById('volunteerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const volunteerName = `${document.getElementById('volunteerFirstName').value} ${document.getElementById('volunteerLastName').value}`;
+            const volunteerRoles = Array.from(document.querySelectorAll('input[name="volunteerRole"]:checked')).map(el => el.value);
+            
+            document.getElementById('confirmationText').textContent = 
+                `Thank you, ${volunteerName}, for your interest in volunteering as a ${volunteerRoles.join(', ')}! ` +
+                `Our team will review your application and contact you soon.`;
+            modals.volunteerModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+            e.target.reset();
+        });
+        
+        // Partner Form Submission
+        document.getElementById('partnerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const partnerOrg = document.getElementById('partnerOrgName').value;
+            const partnerContact = document.getElementById('partnerContactName').value;
+            const partnerType = document.querySelector('input[name="partnerType"]:checked')?.value;
+            
+            document.getElementById('confirmationText').textContent = 
+                `Thank you, ${partnerContact} from ${partnerOrg}, for your interest in becoming a ${partnerType} partner! ` +
+                `Our partnership team will review your request and contact you soon.`;
+            modals.partnerModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+            e.target.reset();
+        });
+        
+        // Donation amount selection
+        document.getElementById('customMoneyAmount').addEventListener('focus', () => {
+            document.querySelectorAll('input[name="moneyDonationAmount"]').forEach(radio => {
+                radio.checked = false;
+            });
+        });
+        
+        document.querySelectorAll('input[name="moneyDonationAmount"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                document.getElementById('customMoneyAmount').value = '';
+            });
+        });
+        
+        // New functions for enhanced donation system
+        function fulfillNeed(needId) {
+            // In a real app, this would connect to a backend system
+            document.getElementById('confirmationText').textContent = 
+                "Thank you for choosing to fulfill this need! We'll connect you directly with the recipient to arrange delivery.";
+            modals.donateModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+        }
+        
+        function switchToFoodDonation() {
+            document.querySelectorAll('.donation-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.donation-panel').forEach(p => p.classList.remove('active'));
+            
+            document.querySelector('.donation-tab[data-tab="food"]').classList.add('active');
+            document.getElementById('food-panel').classList.add('active');
+        }
+        
+        // New functions for volunteer system
+        function signUpForOpportunity(opportunityId) {
+            // In a real app, this would connect to a backend system
+            document.getElementById('confirmationText').textContent = 
+                "Thank you for signing up for this volunteer opportunity! The host organization will contact you with more details.";
+            modals.volunteerModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+        }
+        
+        function showHostForm() {
+            document.getElementById('volunteerForm').style.display = 'none';
+            document.getElementById('hostOpportunityForm').style.display = 'block';
+            // Scroll to the form
+            document.getElementById('hostOpportunityForm').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function submitOpportunity() {
+            const title = document.getElementById('opportunityTitle').value;
+            // In a real app, this would submit to a backend system
+            document.getElementById('confirmationText').textContent = 
+                `Thank you for posting "${title}"! Your volunteer opportunity will be reviewed and posted within 24 hours.`;
+            modals.volunteerModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+            document.getElementById('hostOpportunityForm').reset();
+        }
+        
+        // New functions for partnership system
+        function applyForPartnership(partnershipId) {
+            // In a real app, this would connect to a backend system
+            document.getElementById('confirmationText').textContent = 
+                "Thank you for applying for this partnership! The hosting organization will review your application and contact you soon.";
+            modals.partnerModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+        }
+        
+        function showPartnershipHostForm() {
+            document.getElementById('partnerForm').style.display = 'none';
+            document.getElementById('hostPartnershipForm').style.display = 'block';
+            // Scroll to the form
+            document.getElementById('hostPartnershipForm').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function submitPartnership() {
+            const title = document.getElementById('partnershipTitle').value;
+            // In a real app, this would submit to a backend system
+            document.getElementById('confirmationText').textContent = 
+                `Thank you for posting "${title}"! Your partnership opportunity will be reviewed and posted within 24 hours.`;
+            modals.partnerModal.style.display = 'none';
+            document.getElementById('confirmationModal').style.display = 'flex';
+            document.getElementById('hostPartnershipForm').reset();
+        }
+        
+        // Animate elements when scrolling
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.feature-card, .step, .option-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Set initial state for animated elements
+        document.querySelectorAll('.feature-card, .step, .option-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
